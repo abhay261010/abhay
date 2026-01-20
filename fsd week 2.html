@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Registration Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            background: #fff;
+            max-width: 420px;
+            width: 100%;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #556cd6;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        @media(max-width:480px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Registration Form</h2>
+
+        <form id="registrationForm" novalidate>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="name">
+                <div class="error" id="nameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email">
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password">
+                <div class="error" id="passwordError"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword">
+                <div class="error" id="confirmPasswordError"></div>
+            </div>
+
+            <button type="submit">Register</button>
+            <div class="success" id="successMsg"></div>
+
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+            validate();
+        });
+
+        function validate() {
+            let valid = true;
+
+            const name = nameVal("name", "nameError", "Full name is required");
+            const email = emailVal();
+            const pass = passVal();
+            const confirm = confirmVal(pass);
+
+            if (valid) {
+                document.getElementById("successMsg").textContent = "Registration successful!";
+                form.reset();
+            }
+
+            function nameVal(id, err, msg) {
+                const v = document.getElementById(id).value.trim();
+                setErr(err, v ? "" : msg);
+                if (!v) valid = false;
+                return v;
+            }
+
+            function emailVal() {
+                const v = document.getElementById("email").value.trim();
+                const r = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!v || !r.test(v)) {
+                    setErr("emailError", "Enter a valid email");
+                    valid = false;
+                } else setErr("emailError", "");
+                return v;
+            }
+
+            function passVal() {
+                const v = document.getElementById("password").value;
+                const r = /^(?=.[a-z])(?=.[A-Z])(?=.*\d).{8,}$/;
+                if (!r.test(v)) {
+                    setErr("passwordError", "Min 8 chars with upper, lower & number");
+                    valid = false;
+                } else setErr("passwordError", "");
+                return v;
+            }
+
+            function confirmVal(p) {
+                const v = document.getElementById("confirmPassword").value;
+                if (v !== p) {
+                    setErr("confirmPasswordError", "Passwords do not match");
+                    valid = false;
+                } else setErr("confirmPasswordError", "");
+            }
+
+            function setErr(id, msg) {
+                document.getElementById(id).textContent = msg;
+            }
+        }
+    </script>
+
+</body>
+
+</html>
